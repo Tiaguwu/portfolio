@@ -1,0 +1,39 @@
+---
+import "../styles/global.css";
+
+const { titulo } = Astro.props;
+---
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{titulo} · Tiago Caranchi</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Anton&family=Bangers&family=Bowlby+One&family=Alfa+Slab+One&family=Titan+One&family=Barlow+Condensed:ital,wght@1,600&display=swap"
+        rel="stylesheet">
+</head>
+<body>
+    <slot />
+    <div class="barrido"></div>
+
+<script>
+    import { animate } from "animejs";
+
+    // al cargar la página, la franja se retira hacia la derecha
+    animate(".barrido", {
+        translateX: ["0%", "120%"],
+        duration: 500,
+        ease: "inOutQuad"
+    });
+
+    // Esc vuelve al menú (si no estamos ya en el inicio)
+    document.addEventListener("keydown", (evento) => {
+        if (evento.key === "Escape" && window.location.pathname !== "/") {
+            window.location.href = "/";
+        }
+    });
+</script>
+</body>
+</html>

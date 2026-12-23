@@ -1,0 +1,32 @@
+---
+import Base from "../../layouts/Base.astro";
+import { getCollection } from "astro:content";
+
+const proyectos = (await getCollection("proyectos")).sort(
+    (a, b) => a.data.orden - b.data.orden,
+);
+---
+
+<Base titulo="Proyectos">
+    <main style="color: var(--blanco); padding: 32px;">
+        <h1>PROYECTOS</h1>
+
+        <ul>
+            {proyectos.map((proyecto) => (
+                <li>
+                    <a
+                        href={`/proyectos/${proyecto.id}`}
+                        style="color: var(--cian);"
+                    >
+                        {proyecto.data.titulo}
+                    </a>
+                    <p>{proyecto.data.resumen}</p>
+                </li>
+            ))}
+        </ul>
+
+        <a href="/" style="color: var(--cian);">
+            Esc · Volver al menú
+        </a>
+    </main>
+</Base>

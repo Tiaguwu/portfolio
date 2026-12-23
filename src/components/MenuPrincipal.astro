@@ -1,0 +1,150 @@
+---
+const opciones = [
+    { texto: "Perfil", href: "/perfil", descripcion: "Quién soy y qué busco" },
+    {
+        texto: "Proyectos",
+        href: "/proyectos",
+        descripcion: "Huella Urbana, simuladores y más",
+    },
+    {
+        texto: "Habilidades",
+        href: "/habilidades",
+        descripcion: "Lo que domino y lo que estoy aprendiendo",
+    },
+    {
+        texto: "Formación",
+        href: "/formacion",
+        descripcion: "Mi camino hasta acá",
+    },
+    { texto: "Contacto", href: "/contacto", descripcion: "Mail, GitHub y CV" },
+];
+---
+
+<div class="menu-principal">
+    <nav class="menu">
+        {opciones.map((opcion) => (
+            <a
+                href={opcion.href}
+                class="opcion"
+                data-descripcion={opcion.descripcion}
+            >
+                {opcion.texto}
+            </a>
+        ))}
+    </nav>
+    <p class="descripcion"></p>
+</div>
+
+<style>
+    .menu-principal {
+        grid-area: menu;
+    }
+
+    .menu {
+        display: flex;
+        align-items: flex-start;
+        flex-direction: row;
+        gap: 24px;
+    }
+
+    .opcion {
+        rotate: -5deg;
+        color: var(--blanco);
+        text-decoration: none;
+        font-size: 32px;
+        transition:
+            scale 0.13s cubic-bezier(0.2, 1.8, 0.4, 1),
+            translate 0.13s cubic-bezier(0.2, 1.8, 0.4, 1);
+        font-family: Anton, sans-serif;
+        position: relative;
+    }
+
+    .opcion.activa {
+        color: var(--negro);
+        scale: 1.15;
+        translate: 0 -6px;
+    }
+
+    .opcion.activa::before {
+        content: "";
+        position: absolute;
+        inset: -2px -14px;
+        background: var(--cian);
+        clip-path: polygon(0 12%, 97% 0, 100% 88%, 4% 100%);
+        z-index: -1;
+    }
+
+    .opcion.activa::after {
+        content: "";
+        position: absolute;
+        inset: -8px -26px -4px -18px;
+        background: var(--rojo);
+        clip-path: polygon(3% 30%, 100% 0, 94% 100%, 0 78%);
+        z-index: -2;
+    }
+
+    .descripcion {
+        color: var(--blanco);
+        font-family: "Barlow Condensed", sans-serif;
+        font-style: italic;
+        font-weight: 600;
+        font-size: 18px;
+        margin-top: 16px;
+    }
+</style>
+
+<script>
+    import { animate, stagger } from "animejs";
+
+    const opciones = document.querySelectorAll(".opcion");
+
+    const descripcion = document.querySelector(".descripcion");
+
+    let actual = 0;
+
+    function seleccionar(indice) {
+        opciones.forEach((opcion) => {
+            opcion.classList.remove("activa");
+        });
+        opciones[indice].classList.add("activa");
+        actual = indice;
+        descripcion.textContent = opciones[indice].dataset.descripcion;
+    }
+
+    opciones.forEach((opcion, i) => {
+        opcion.addEventListener("mouseenter", () => {
+            seleccionar(i);
+        });
+    });
+
+    document.addEventListener("keydown", (evento) => {
+        if (evento.key === "ArrowRight") {
+            evento.preventDefault();
+            seleccionar((actual + 1) % opciones.length);
+        }
+        if (evento.key === "ArrowLeft") {
+            evento.preventDefault();
+            seleccionar((actual - 1 + opciones.length) % opciones.length);
+        }
+        if (evento.key === "Enter") {
+            animate(".barrido", {
+                translateX: ["-120%", "0%"],
+                duration: 600,
+                ease: "inOutQuad",
+                onComplete: () => {
+                    window.location.href = opciones[actual].href;
+                },
+            });
+        }
+    });
+
+    seleccionar(0);
+
+    animate(".opcion", {
+        translateY: [60, 0],
+        opacity: [0, 1],
+        duration: 500,
+        delay: stagger(70),
+        ease: "outBack",
+    });
+</script>
