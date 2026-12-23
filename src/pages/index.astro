@@ -1,35 +1,41 @@
 ---
 import Base from "../layouts/Base.astro";
 import MenuPrincipal from "../components/MenuPrincipal.astro";
+import Recorte from "../components/Recorte.astro";
 ---
 
 <Base titulo="Inicio">
-    <main class="pantalla">
-        <header class="nombre">TIAGO CARANCHI</header>
-        <MenuPrincipal />
-        <div class="atajos">← → Elegir · Enter Abrir</div>
-    </main>
+	<main class="pantalla">
+		<header class="nombre">
+			<Recorte texto="TIAGO" tamano={54} semilla={13} />
+			<br />
+			<Recorte texto="CARANCHI" tamano={46} semilla={14} />
+		</header>
+		<MenuPrincipal />
+		<div class="atajos">← → Elegir · Enter Abrir</div>
+	</main>
 </Base>
 
 <style>
-    .pantalla {
+	.pantalla {
 		height: 100vh;
 		display: grid;
 		grid-template-columns: 1fr auto;
-		grid-template-rows:  auto 1fr auto;
-		grid-template-areas: 
-		". nombre"
-		". ."
-		"menu atajos";
+		grid-template-rows: auto 1fr auto;
+		grid-template-areas:
+			". nombre"
+			". ."
+			"menu atajos";
 		padding: 32px;
 	}
 
-	.nombre { 
-		grid-area: nombre; 
-		color: var(--blanco);
+	.nombre {
+		grid-area: nombre;
+		text-align: right;
+		rotate: -6deg;
 	}
 
-	.atajos{ 
+	.atajos {
 		grid-area: atajos;
 		color: var(--blanco);
 		align-self: end;

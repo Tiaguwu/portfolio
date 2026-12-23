@@ -1,0 +1,74 @@
+---
+interface Props {
+    texto: string;
+    tamano?: number;
+    semilla?: number;
+}
+
+const { texto, tamano = 48, semilla = 42 } = Astro.props;
+
+const fuentes = [
+    "Anton",
+    "Bangers",
+    "Bowlby One",
+    "Alfa Slab One",
+    "Titan One",
+];
+
+function crearAzar(semilla: number) {
+    let s = semilla;
+    return function () {
+        s = (s * 9301 + 49297) % 233280;
+        return s / 233280;
+    };
+}
+
+const azar = crearAzar(semilla);
+
+const letras = [...texto].map((letra) => {
+    const fuente = fuentes[Math.floor(azar() * fuentes.length)];
+    const rotacion = azar() * 16 - 8;
+    const tamanoLetra = (azar() * (1.16 - 0.84) + 0.84) * tamano;
+    const clase = azar() > 0.5 ? "oscura" : "clara";
+
+    return {
+        letra: letra,
+        fuente: fuente,
+        rotacion: rotacion,
+        tamano: tamanoLetra,
+        clase: clase,
+    };
+});
+---
+
+<span class="recorte" aria-label={texto}>
+    {letras.map((l) => (
+        <span
+            class={`letra ${l.clase}`}
+            style={`font-family: '${l.fuente}'; rotate: ${l.rotacion}deg; font-size: ${l.tamano}px;`}
+            aria-hidden="true"
+        >
+            {l.letra}
+        </span>
+    ))}
+</span>
+
+<style>
+    .letra {
+        display: inline-block;
+        line-height: 1.05;
+        margin: 0 1px;
+    }
+
+    .oscura {
+        background: var(--negro);
+        color: var(--blanco);
+        padding: 0 4px;
+    }
+
+    .clara {
+        color: var(--negro);
+        -webkit-text-stroke: 4px var(--blanco);
+        paint-order: stroke fill;
+    }
+</style>
