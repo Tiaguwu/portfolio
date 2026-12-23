@@ -2,17 +2,28 @@
 import Base from "../layouts/Base.astro";
 import MenuPrincipal from "../components/MenuPrincipal.astro";
 import Recorte from "../components/Recorte.astro";
+import Atajos from "../components/Atajos.astro";
 ---
 
 <Base titulo="Inicio">
 	<main class="pantalla">
+		<div class="formas" aria-hidden="true">
+			<div class="forma forma-1"></div>
+			<div class="forma forma-2"></div>
+			<div class="forma forma-3"></div>
+		</div>
 		<header class="nombre">
 			<Recorte texto="TIAGO" tamano={54} semilla={13} />
 			<br />
 			<Recorte texto="CARANCHI" tamano={46} semilla={14} />
 		</header>
 		<MenuPrincipal />
-		<div class="atajos">← → Elegir · Enter Abrir</div>
+		<Atajos
+			lista={[
+				{ tecla: "← →", accion: "ELEGIR" },
+				{ tecla: "ENTER", accion: "ABRIR" },
+			]}
+		/>
 	</main>
 </Base>
 
@@ -27,6 +38,9 @@ import Recorte from "../components/Recorte.astro";
 			". ."
 			"menu atajos";
 		padding: 32px;
+		position: relative;
+		isolation: isolate;
+		overflow: hidden;
 	}
 
 	.nombre {
@@ -35,9 +49,63 @@ import Recorte from "../components/Recorte.astro";
 		rotate: -6deg;
 	}
 
-	.atajos {
-		grid-area: atajos;
-		color: var(--blanco);
-		align-self: end;
+	.formas {
+		position: absolute;
+		inset: 0;
+		z-index: -1;
+	}
+
+	.forma {
+		position: absolute;
+		background: var(--rojo);
+	}
+
+	.forma-1 {
+		width: 520px;
+		height: 120px;
+		left: -80px;
+		top: 15%;
+		clip-path: polygon(0 30%, 100% 0, 90% 100%, 6% 80%);
+		animation: flotar 7s ease-in-out infinite alternate;
+	}
+
+	@keyframes flotar {
+		to {
+			translate: 60px 14px;
+			rotate: -3deg;
+		}
+	}
+
+	.forma-2 {
+		width: 300px;
+		height: 110%;
+		right: -60px;
+		top: -5%;
+		opacity: 0.85;
+		clip-path: polygon(30% 0, 100% 0, 100% 100%, 0 100%);
+		animation: deslizar 9s ease-in-out infinite alternate;
+	}
+
+	@keyframes deslizar {
+		to {
+			translate: -30px 20px;
+		}
+	}
+
+	.forma-3 {
+		width: 200px;
+		height: 60px;
+		background: var(--blanco);
+		opacity: 0.12;
+		left: 40%;
+		top: 45%;
+		clip-path: polygon(0 0, 100% 30%, 94% 100%, 4% 70%);
+		animation: flotar 5s ease-in-out infinite alternate;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.forma {
+			animation: none;
+		}
 	}
 </style>

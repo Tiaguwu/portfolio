@@ -1,5 +1,6 @@
 ---
 import Base from "../../layouts/Base.astro";
+import Atajos from "../../components/Atajos.astro";
 import { getCollection, render } from "astro:content";
 
 export async function getStaticPaths() {
@@ -18,5 +19,6 @@ const { Content } = await render(proyecto);
     <main style="color: var(--blanco); padding: 32px; max-width: 800px;">
         <h1>{proyecto.data.titulo}</h1>
         <Content />
+        <Atajos lista={[{ tecla: "ESC", accion: "VOLVER" }]} />
     </main>
 </Base>

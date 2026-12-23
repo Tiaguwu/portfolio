@@ -1,7 +1,7 @@
 ---
 import Base from "../../layouts/Base.astro";
 import { getCollection } from "astro:content";
-
+import Atajos from "../../components/Atajos.astro";
 const proyectos = (await getCollection("proyectos")).sort(
     (a, b) => a.data.orden - b.data.orden,
 );
@@ -25,8 +25,6 @@ const proyectos = (await getCollection("proyectos")).sort(
             ))}
         </ul>
 
-        <a href="/" style="color: var(--cian);">
-            Esc · Volver al menú
-        </a>
+        <Atajos lista={[{ tecla: "ESC", accion: "VOLVER" }]} />
     </main>
 </Base>

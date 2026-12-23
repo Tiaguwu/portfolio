@@ -1,11 +1,12 @@
 ---
 import Base from "../layouts/Base.astro";
+import Atajos from "../components/Atajos.astro";
 ---
 
 <Base titulo="Habilidades">
     <main style="color: var(--blanco); padding: 32px;">
         <h1>HABILIDADES</h1>
         <p>Acá van mis habilidades como si fuese un personaje.</p>
-        <a href="/" style="color: var(--cian);">Esc · Volver al menú</a>
+        <Atajos lista={[{ tecla: "ESC", accion: "VOLVER" }]} />
     </main>
 </Base>

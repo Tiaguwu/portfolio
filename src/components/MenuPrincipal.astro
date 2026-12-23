@@ -96,19 +96,22 @@ const opciones = [
 <script>
     import { animate, stagger } from "animejs";
 
-    const opciones = document.querySelectorAll(".opcion");
+    const sinMovimiento = window.matchMedia(
+        "(prefers-reduced-motion: reduce)",
+    ).matches;
 
-    const descripcion = document.querySelector(".descripcion");
-
+    const opciones = document.querySelectorAll<HTMLAnchorElement>(".opcion");
+    const descripcion =
+        document.querySelector<HTMLParagraphElement>(".descripcion")!;
     let actual = 0;
 
-    function seleccionar(indice) {
+    function seleccionar(indice: number) {
         opciones.forEach((opcion) => {
             opcion.classList.remove("activa");
         });
         opciones[indice].classList.add("activa");
         actual = indice;
-        descripcion.textContent = opciones[indice].dataset.descripcion;
+        descripcion.textContent = opciones[indice].dataset.descripcion ?? "";
     }
 
     opciones.forEach((opcion, i) => {
@@ -127,24 +130,30 @@ const opciones = [
             seleccionar((actual - 1 + opciones.length) % opciones.length);
         }
         if (evento.key === "Enter") {
-            animate(".barrido", {
-                translateX: ["-120%", "0%"],
-                duration: 600,
-                ease: "inOutQuad",
-                onComplete: () => {
-                    window.location.href = opciones[actual].href;
-                },
-            });
+            if (sinMovimiento) {
+                window.location.href = opciones[actual].href;
+            } else {
+                animate(".barrido", {
+                    translateX: ["-120%", "0%"],
+                    duration: 600,
+                    ease: "inOutQuad",
+                    onComplete: () => {
+                        window.location.href = opciones[actual].href;
+                    },
+                });
+            }
         }
     });
 
     seleccionar(0);
 
-    animate(".opcion", {
-        translateY: [60, 0],
-        opacity: [0, 1],
-        duration: 500,
-        delay: stagger(70),
-        ease: "outBack",
-    });
+    if (!sinMovimiento) {
+        animate(".opcion", {
+            translateY: [60, 0],
+            opacity: [0, 1],
+            duration: 500,
+            delay: stagger(70),
+            ease: "outBack",
+        });
+    }
 </script>

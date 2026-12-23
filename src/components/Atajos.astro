@@ -1,0 +1,46 @@
+---
+import Recorte from "./Recorte.astro";
+
+interface Atajo {
+    tecla: string;
+    accion: string;
+}
+
+interface Props {
+    lista: Atajo[];
+}
+
+const { lista } = Astro.props;
+---
+
+<div class="atajos">
+    {lista.map((atajo, i) => (
+        <span class="atajo">
+            <kbd class="tecla">{atajo.tecla}</kbd>
+            <Recorte texto={atajo.accion} tamano={17} semilla={5 + i * 13} />
+        </span>
+    ))}
+</div>
+
+<style>
+    .atajos {
+        display: flex;
+        gap: 16px;
+        align-items: center;
+        grid-area: atajos;
+        color: var(--blanco);
+        align-self: end;
+    }
+
+    .tecla {
+        font-family: Bangers, sans-serif;
+        font-size: 17px;
+        letter-spacing: 1px;
+        background: var(--blanco);
+        color: var(--negro);
+        padding: 0 8px;
+        border: 2px solid var(--negro);
+        border-radius: 14px;
+        margin-right: 4px;
+    }
+</style>
